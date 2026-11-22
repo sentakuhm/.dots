@@ -155,8 +155,10 @@ Scope {
 
         // Only the bottom edge is anchored: the compositor centres the surface horizontally.
         anchors.bottom: true
-        implicitWidth: Math.min(root.maxWidth, root.targetScreen.width)
-        implicitHeight: Math.min(root.maxHeight, Math.round(root.targetScreen.height * 0.85))
+        // The window only needs to hold the (scaled) panel; a transparent window still owns
+        // full-size buffers for as long as it is mapped, so don't make it bigger than needed.
+        implicitWidth: Math.min(Math.round(root.maxWidth * root.uiScale) + 12, root.targetScreen.width)
+        implicitHeight: Math.min(Math.round(root.maxHeight * root.uiScale) + 12, Math.round(root.targetScreen.height * 0.85))
 
         WlrLayershell.layer: WlrLayer.Top
         WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
