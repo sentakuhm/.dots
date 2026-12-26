@@ -41,6 +41,7 @@ set -gx WGETRC "$XDG_CONFIG_HOME/wgetrc"
 set -gx PASSWORD_STORE_DIR "$XDG_DATA_HOME/pass"
 
 # Language toolchains
+set -gx JAVA_HOME "$XDG_DATA_HOME/jdk21"
 set -gx GOPATH "$XDG_DATA_HOME/go"
 set -gx GOMODCACHE "$XDG_CACHE_HOME/go/mod"
 set -gx CARGO_HOME "$XDG_DATA_HOME/cargo"
@@ -50,7 +51,10 @@ set -gx N_PREFIX "$HOME/.local/bin/n"
 set -gx COPILOT_HOME "$XDG_CONFIG_HOME/copilot"
 set -gx CLAUDE_CONFIG_DIR "$XDG_CONFIG_HOME/claude"
 
+# Android SDK (user-space install via Google cmdline-tools)
+set -gx ANDROID_HOME "$XDG_DATA_HOME/android-sdk"
+set -gx ANDROID_AVD_HOME "$XDG_STATE_HOME/android/avd"
+
 # REA (reverse-engineering agents)
-# Ghidra resolves the JDK from PATH; JAVA_HOME is intentionally not pinned.
-# set -gx JAVA_HOME /usr/lib/jvm/default
+# Ghidra 12 resolves the JDK from JAVA_HOME (Temurin 21 above).
 # set -gx GHIDRA_INSTALL_DIR "$XDG_DATA_HOME/ghidra/ghidra_12.1.4_PUBLIC"
