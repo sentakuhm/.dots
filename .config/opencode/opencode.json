@@ -1,101 +1,81 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "shell": "/bin/zsh",
-  "model": "strata/strata",
-  "provider": {
+  "shell": "/bin/fish",
+  "model": "llamacpp/qwen4-35b-a3b-gsq-rco-q4_k_s",
+  "providers": {
     "llamacpp": {
-      "npm": "@ai-sdk/openai-compatible",
       "name": "llama.cpp (local)",
-      "options": {
-        "baseURL": "http://127.0.0.1:9931/v1"
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "http://127.0.0.1:9931/v1",
+        "apiKey": "llamacpp-local"
       },
       "models": {
-        "qwen3.8-27b-iq3s": {
-          "name": "Qwen3.8 27B GSQ-RCO IQ3_S (local)",
-          "tool_call": true,
+        "muse-glimmer-1.5-30b-gsq-rco-iq3_xxs": {
+          "name": "glimmer15 (local)",
+          "capabilities": {
+            "tools": true,
+            "reasoning": { "supported": true },
+            "input": ["text", "image", "video"],
+            "output": ["text"]
+          },
           "limit": {
-            "context": 128000,
+            "context": 131072,
             "output": 32768
           }
         },
-        "qwen3.8-27b-iq3xxs": {
-          "name": "Qwen3.8 27B GSQ-RCO IQ3_XXS (local)",
-          "tool_call": true,
+        "qwen4-35b-a3b-ud-q4_k_xl": {
+          "name": "Qwen4 35B A3B UD Q4_K_XL (local)",
+          "capabilities": {
+            "tools": true,
+            "reasoning": { "supported": true },
+            "input": ["text", "image", "video"],
+            "output": ["text"]
+          },
           "limit": {
-            "context": 128000,
+            "context": 131072,
             "output": 32768
           }
         },
-        "qwen3.8-27b-turbo": {
-          "name": "Qwen3.8-27B Turbo-Brilliance-50X-RI GSQ-RCO IQ3_XXS (local)",
-          "tool_call": true,
+        "qwen4-35b-a3b-gsq-rco-q4_k_s": {
+          "name": "Qwen4 35B A3B GSQ-RCO Q4_K_S (local)",
+          "capabilities": {
+            "tools": true,
+            "reasoning": { "supported": true },
+            "input": ["text", "image", "video"],
+            "output": ["text"]
+          },
           "limit": {
-            "context": 128000,
+            "context": 131072,
             "output": 32768
           }
         }
-      }
-    },
-    "strata": {
-      "npm": "@ai-sdk/openai-compatible",
-      "name": "Strata Coder (local)",
-      "options": {
-        "baseURL": "http://127.0.0.1:8080/v1",
-        "apiKey": "none"
-      },
-      "models": {
-        "strata": {
-          "name": "Qwen3.8-Flash-Next (Strata Coder)",
-          "limit": {
-            "context": 128000,
-            "output": 32768
-          },
-          "options": {
-            "reasoningEffort": "high"
-          },
-          "variants": {
-            "low": {
-              "reasoningEffort": "low"
-            },
-            "medium": {
-              "reasoningEffort": "medium"
-            },
-            "none": {
-              "reasoningEffort": "none"
-            }
-          }
-        }
-      }
-    },
-    "openai": {
-      "options": {
-        "baseURL": "http://127.0.0.1:8787/w/opencode/openai/v1"
-      }
-    },
-    "anthropic": {
-      "options": {
-        "baseURL": "http://127.0.0.1:8787/w/opencode/anthropic/v1"
-      }
-    },
-    "opencode-go": {
-      "options": {
-        "baseURL": "http://127.0.0.1:8787/w/opencode/compat/opencode-go/v1"
       }
     }
   },
-  "skills": [
-    "~/.config/modelskills"
-  ],
-  "plugin": [
-    "./plugins/caveman"
-  ],
+  "compaction": {
+    "auto": true,
+    "background": true,
+    "keep": { "tokens": 16000 },
+    "buffer": "20%"
+  },
+  "plugins": [],
   "mcp": {
-    "caveman": {
-      "type": "local",
-      "command": [
-        "/home/sentaku/.caveman/bin/caveman-mcp"
-      ],
-      "enabled": true
+    "servers": {
+      "obscura": {
+        "type": "local",
+        "command": [
+          "/var/tmp/obscura/obscura",
+          "mcp"
+        ],
+        "protocol": "legacy"
+      },
+      "markitdown": {
+        "type": "local",
+        "command": [
+          "/var/tmp/markitdown/bin/markitdown-mcp"
+        ]
+      }
     }
   }
 }
