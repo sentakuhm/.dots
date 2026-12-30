@@ -80,7 +80,10 @@ title_rule("Save As", { float = true })
 -- Dolphin
 title_rule("Progress Dialog — Dolphin", { float = true, center = true })
 title_rule("Open Files", { float = true, size = { 901, 629 }, center = true })
-title_rule("Copying — Dolphin", { float = true, center = true })
+title_rule("Copying — Dolphin", {
+	float = true,
+	move = { "monitor_w - window_w - 15", "monitor_h - window_h - 20" },
+})
 
 -- Size only (size has no effect unless the window is floating)
 class_rule("download", { size = { 800, 600 } })
@@ -249,5 +252,14 @@ hl.window_rule({
 	match = { class = "com.gabm.satty$" },
 	size = { 1000, 600 },
 	float = true,
+	center = true,
+})
+
+-- misterdownloadmanager
+hl.window_rule({
+	name = "download-file-info",
+	match = { class = "misterdownloadmanager", title = "Download File Info" },
+	float = true,
+	size = { 570, 261 },
 	center = true,
 })

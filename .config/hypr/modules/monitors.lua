@@ -9,7 +9,7 @@ hl.monitor({
 	mode = "2560x1440@180",
 	position = "auto",
 	scale = 1.60,
-	vrr = 2, -- Adaptive Sync in fullscreen only; requires monitor/driver support.
+	vrr = 3, -- Adaptive Sync in fullscreen only; requires monitor/driver support.
 })
 
 -- Fallback for any other connected display, including a differently named main monitor.
