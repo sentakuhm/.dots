@@ -21,4 +21,8 @@ var yellow       = "#e0af68"   // yellow / orange
 var red          = "#f7768e"   // red / pink
 var cyan         = "#22d3ee"   // cyan (Arch logo glyph)
 var iconFont     = "Symbols Nerd Font"
-var uiFont       = "JetBrainsMono Nerd Font"
+var uiFont       = "Google Sans Flex"
+// Clock + workspace numerals use Rubik (matches the Sentaku plugin's
+// appearance.font.clock / .workspaces defaults). JetBrainsMono Nerd Font is
+// reserved for mono/terminal-ish text (see sentaku/shell.json "mono").
+var clockFont    = "Rubik"

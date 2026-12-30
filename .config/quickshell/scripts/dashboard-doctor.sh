@@ -53,10 +53,22 @@ if command -v fc-list >/dev/null 2>&1; then
     fonts="$(fc-list : family)"
     grep -qi 'Material Symbols Rounded' <<< "$fonts" && ok "Material Symbols Rounded" \
         || bad "Material Symbols Rounded missing - every dashboard icon is a ligature name and shows as plain text without it (Symbols Nerd Font cannot replace it)"
-    grep -qi 'JetBrainsMono Nerd Font' <<< "$fonts" && ok "JetBrainsMono Nerd Font" || warn "JetBrainsMono Nerd Font not found (used for mono + clock via sentaku/shell.json)"
+    grep -qi 'Google Sans Flex' <<< "$fonts" && ok "Google Sans Flex (primary UI font: headlines, titles, body, labels)" \
+        || bad "Google Sans Flex missing - primary UI font (headline/title/body/label defaults + Theme.js uiFont); must be installed system-wide (source copy: assets/google-sans-flex/)"
+    grep -qi 'Rubik' <<< "$fonts" && ok "Rubik (clock + workspace font)" \
+        || warn "Rubik not found (plugin default for clock + workspaces, and Senta's Theme.js clockFont)"
+    grep -qi 'JetBrainsMono Nerd Font' <<< "$fonts" && ok "JetBrainsMono Nerd Font" || warn "JetBrainsMono Nerd Font not found (used for mono text via sentaku/shell.json)"
     grep -qi 'Symbols Nerd Font' <<< "$fonts" && ok "Symbols Nerd Font (used by the rest of Senta)" || warn "Symbols Nerd Font not found"
 else
     warn "fc-list not available, cannot check fonts"
+fi
+# Regression guard: a FontLoader that loads the bundled assets/google-sans-flex TTF
+# registers a second face under the same family name as the system-installed Google
+# Sans Flex. Qt's scene graph then serves wrong glyphs from a colliding glyph atlas
+# (Normal-weight digits/punctuation render as currency symbols). The system-installed
+# font must be the single source of the family - see docs/SENTAKU-DASHBOARD.md.
+if grep -rqsE 'google-sans-flex/[^"]*\.ttf' --include='*.qml' "$here"; then
+    bad "a QML file loads the bundled assets/google-sans-flex TTF via FontLoader - remove it; the system-installed Google Sans Flex must be the only source of that family (duplicate family names corrupt scene-graph glyph rendering)"
 fi
 
 echo "Data files (scripts/install-sentaku-data.sh)"

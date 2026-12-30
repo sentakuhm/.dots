@@ -14,6 +14,12 @@ QtObject {
             description: Tr.tr("Wallpaper, fonts, colours"),
             category: "appearance"
         },
+        {
+            label: Tr.tr("Hypr Settings"),
+            icon: "tune",
+            description: Tr.tr("Animations, monitor refresh rate and scale"),
+            category: "appearance"
+        },
 
         // Connectivity
         // TODO

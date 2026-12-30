@@ -8,11 +8,14 @@ import qs.utils
 Singleton {
     id: root
 
-    property string name: ""
-    property string province: ""
-    property string country: ""
-    property string lat: ""
-    property string lon: ""
+    // Suggested default (Douis, Djelfa, Algeria). Only a saved
+    // weather-location.json overrides these; edits in Mando save to that file,
+    // so a new install starts with this suggestion and every user can change it.
+    property string name: "Douis"
+    property string province: "Djelfa"
+    property string country: "Algeria"
+    property string lat: "34.3666"
+    property string lon: "2.7022"
 
     // A manual location only takes effect once valid coordinates are set
     readonly property bool hasCoords: isCoordinate(lat) && isCoordinate(lon)
@@ -62,14 +65,9 @@ Singleton {
 
         onLoadFailed: err => {
             if (err === FileViewError.FileNotFound) {
-                // File absent or removed externally: fall back to automatic location
-                if (root.isSet) {
-                    name = "";
-                    province = "";
-                    country = "";
-                    lat = "";
-                    lon = "";
-                }
+                // No saved location yet: keep the suggested default above.
+                // An explicit "Use automatic location" saves an empty file,
+                // which onLoaded then applies, so clearing still persists.
                 return;
             }
             console.warn(lc, `Unable to load weather location: ${err}`);

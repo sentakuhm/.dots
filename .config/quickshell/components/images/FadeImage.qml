@@ -1,6 +1,6 @@
 import QtQuick
-import Quickshell
 import qs.components
+import qs.utils
 
 Image {
     id: root
@@ -22,10 +22,8 @@ Image {
     asynchronous: true
     fillMode: Image.PreserveAspectCrop
 
-    sourceSize: {
-        const dpr = (QsWindow.window as QsWindow)?.devicePixelRatio ?? 1;
-        return Qt.size(width * dpr, height * dpr);
-    }
+    sourceSize: Qt.size(width * QsWindowAccess.devicePixelRatioFor(root),
+                        height * QsWindowAccess.devicePixelRatioFor(root))
 
     retainWhileLoading: true
     opacity: 0

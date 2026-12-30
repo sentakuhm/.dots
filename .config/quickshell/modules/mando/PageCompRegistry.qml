@@ -40,6 +40,16 @@ QtObject {
             }
         },
 
+        // Appearance
+        Component {
+            // Hypr Settings
+            StackPage {
+                Component {
+                    HyprSettings {}
+                }
+            }
+        },
+
         // Connectivity
         Component {
             // Network

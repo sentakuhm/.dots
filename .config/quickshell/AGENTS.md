@@ -33,7 +33,7 @@ The repo *is* the live config directory (`~/.config/quickshell`). There is no se
 - Quickshell 0.3.2 (`import Quickshell`, `Quickshell.Hyprland`, `.Wayland`, `.Io`, `.Services.Pipewire`, `.Services.SystemTray`).
 - Qt 6.9+ for the C++ plugin (enforced by `scripts/build-sentaku-plugin.sh`; `qt_standard_project_setup(REQUIRES 6.9)`).
 - Hyprland 0.57 with **Lua** configuration (`hl.*` API); Arch Linux; PipeWire; NetworkManager.
-- Icons are **Symbols Nerd Font** glyphs (`Theme.iconFont`); UI font is **JetBrainsMono Nerd Font**. No icon files to manage.
+- Icons are **Symbols Nerd Font** glyphs (`Theme.iconFont`); the dashboard's icons are **Material Symbols Rounded** (ligature names, plugin default). UI font is **Google Sans Flex** (`Theme.uiFont`, variable font with weight/ROND axes — fontconfig family name has spaces). Clock + workspace numerals use **Rubik** (`Theme.clockFont`; plugin `appearance.font.clock`/`.workspaces` default to it). JetBrainsMono Nerd Font is reserved for mono/terminal-ish text (`sentaku/shell.json` `mono`). No icon files to manage.
 
 ## Build, run, debug
 
@@ -75,6 +75,7 @@ Target **`senta`**: `qs ipc call senta <fn>`. Handlers (in `shell.qml` `IpcHandl
 - A QML object literal (`{}`) in a *property declaration* is not a JS object — property writes are silently lost and `Object.keys()` throws. Use `new Object()` (see `_wsSeen`/`_wsPending` in `shell.qml`).
 - Only one notification daemon: Senta's `NotificationServer` owns `org.freedesktop.Notifications` while running. Don't enable SwayNC/Mako/Dunst autostarts alongside it.
 - `scripts/apps.sh` output format (JSON array via jq) is consumed by the launcher; `scripts/network-info.sh` assumes NetworkManager — both are the extension points for non-NM setups.
+- **One font file per family name**: "Google Sans Flex" is installed system-wide and is the single source of that family; never add a `FontLoader` for the bundled `assets/google-sans-flex/` TTF. Two faces under the same family name make Qt's scene graph serve wrong glyphs from a colliding glyph atlas (Normal-weight digits/punctuation render as currency symbols like `€ £ #`). `scripts/dashboard-doctor.sh` fails if this regresses.
 
 ## Docs to read before deeper work
 

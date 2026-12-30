@@ -117,7 +117,7 @@ PageBase {
             first: true
             label: Tr.tr("Name")
             subtext: Tr.tr("City name shown on the dashboard")
-            placeholderText: Tr.tr("e.g. Warsaw")
+            placeholderText: Tr.tr("e.g. Douis")
             value: WeatherLocation.name
             onEditingFinished: value => {
                 WeatherLocation.name = value.trim();
@@ -148,7 +148,7 @@ PageBase {
         TextFieldRow {
             label: Tr.tr("Lat (Latitude)")
             subtext: Tr.tr("Latitude in degrees, -90 to 90")
-            placeholderText: "52.2297"
+            placeholderText: "34.3666"
             smallField: true
             validate: /^-?\d+(\.\d+)?$/
             errorText: Tr.tr("Latitude must be a number between -90 and 90")
@@ -167,7 +167,7 @@ PageBase {
         TextFieldRow {
             label: Tr.tr("Lon (Longitude)")
             subtext: Tr.tr("Longitude in degrees, -180 to 180")
-            placeholderText: "21.0122"
+            placeholderText: "2.7022"
             smallField: true
             validate: /^-?\d+(\.\d+)?$/
             errorText: Tr.tr("Longitude must be a number between -180 and 180")

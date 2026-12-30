@@ -114,9 +114,11 @@ Scope {
         target: screenStateObj
     }
 
-    FontLoader {
-        source: Quickshell.shellPath("assets/google-sans-flex/GoogleSansFlex-VariableFont_GRAD,ROND,opsz,slnt,wdth,wght.ttf")
-    }
+    // NOTE: No FontLoader here on purpose. "Google Sans Flex" is installed
+    // system-wide; loading the bundled assets/ copy as well registers a SECOND
+    // face under the same family name, and Qt's scene graph then renders wrong
+    // glyphs (digits -> currency symbols) at Normal weight due to a glyph-atlas
+    // collision between the two files. See docs/SENTAKU-DASHBOARD.md.
 
     Timer {
         interval: 700

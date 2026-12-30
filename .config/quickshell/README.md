@@ -54,7 +54,7 @@ IPC: `qs ipc call senta toggleDashboard`, `openDashboard <0-3>`, `closeDashboard
 - Tray icons activate on left-click; right-click opens the app's StatusNotifier menu; middle-click invokes its secondary action.
   Native tray menus need Quickshell in QApplication mode, which `shell.qml` enables with `//@ pragma UseQApplication` on its first line. Keep it there, and restart Quickshell (not just hot-reload) after changing it.
 - Click output or microphone to mute; scroll over either to adjust volume.
-- Click the network pill to open `nmtui` in Kitty. On wired connections the pill shows the icon only (no "Ethernet" text).
+- The network pill does nothing on left-click; right-click opens the Network settings page. On wired connections the pill shows the icon only (no "Ethernet" text).
 - The keyboard pill only shows the active layout as `EN` / `ARA`; it does not switch layouts. Layout switching is handled by your existing Hyprland keybind config.
 - Click the power icon for lock, suspend, logout, reboot, and shutdown.
 
@@ -62,10 +62,10 @@ The tray, notifications, Hyprland workspaces and PipeWire controls use Quickshel
 
 ## Install
 
-Install the official Quickshell release and the optional helpers used by this starter:
+Requirements for this Quickshell (Senta) setup: the Quickshell git build, the fonts it draws with (Symbols Nerd Font, Material Symbols Rounded, Google Sans Flex, Rubik), M3Shapes for the dashboard shapes, and the audio/JSON helpers. `paru` installs the AUR and official packages in one pass:
 
 ```bash
-sudo pacman -S quickshell ttf-nerd-fonts-symbols jq networkmanager
+paru -S quickshell-git ttf-nerd-fonts-symbols ttf-material-symbols-variable ttf-google-sans-flex-variable ttf-rubik-vf qt6-m3shapes-git libcava aubio jq networkmanager
 ```
 
 The icon glyphs come from **Symbols Nerd Font**; no separate SVG downloads are needed. Refresh the font cache after installing it:
@@ -167,7 +167,7 @@ property string appsQuery: ""    // launcher search query
 property int maxWorkspaces: 6            // baseline workspace slots always shown
 property bool showActiveWorkspace: true  // lighter highlight + icon on workspaces with open windows
 property bool showActiveWindow: true     // hover a workspace to see its open window(s)
-property string activeWorkspaceIcon: "\u{eb7f}"  // nerd-font glyph on active workspaces (nf-cod-window; swap to any glyph)
+property string activeWorkspaceIcon: "\u{eb23}"  // nerd-font glyph on active workspaces (nf-cod-multiple_windows; previous: nf-cod-window U+EB7F)
 ```
 
 Workspace strip: the bar always shows workspaces 1–`maxWorkspaces`, and appends any workspace beyond that which has open windows, in id order. The focused workspace keeps the strong accent highlight; the other workspaces with open windows get the lighter `Theme.accentActive` highlight and the icon. Set `showActiveWorkspace: false` to disable the active highlighting, `showActiveWindow: false` to disable the hover popup.
@@ -183,7 +183,7 @@ The notification center keeps tracked notifications in the running shell and acr
 ## Hardware notes
 
 - Network status uses NetworkManager's `nmcli`. If you use iwd/systemd-networkd without NetworkManager, replace `scripts/network-info.sh` with a helper for your network stack; the rest of the bar still works.
-- The network pill opens `nmtui` in Kitty; `nmtui` is provided by the `networkmanager` package itself.
+- The network pill opens Network settings on right-click only; left-click does nothing.
 
 ## Useful community directions
 

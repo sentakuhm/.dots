@@ -111,7 +111,7 @@ StyledRect {
                 DelegateChoice {
                     roleValue: "settings"
                     delegate: Toggle {
-                        icon: "settings"
+                        icon: "tune"
                         inactiveOnColour: Colours.palette.m3onSurfaceVariant
                         isToggle: false
                         onClicked: {

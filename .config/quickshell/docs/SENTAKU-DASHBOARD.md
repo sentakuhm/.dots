@@ -48,9 +48,22 @@ Everything it needs is in this folder, including the source of its C++ QML plugi
 | Build tools + libs | `cmake ninja qt6-base qt6-declarative qt6-shadertools lm_sensors libqalculate aubio pipewire` + **libcava** | you already have libcava and aubio |
 | **Quickshell** | The dashboard code targets a recent Quickshell (the git version). Senta targets the 0.3.2 release; if the log shows unknown types or properties, switch to `quickshell-git`. | AUR `quickshell-git` |
 
-**JetBrainsMono Nerd Font** is used for the clock and monospace text (set in
-`sentaku/shell.json`), and Symbols Nerd Font keeps serving the rest of Senta. *Google Sans
-Flex* (the UI font) is bundled in `assets/`.
+**Google Sans Flex** is the primary UI font for headlines, titles, body and labels — in
+both the plugin defaults and Senta's `Theme.js` `uiFont`. It must be installed
+**system-wide** (fontconfig); that installed copy is the *single* source of the family.
+The TTF bundled in `assets/google-sans-flex/` is **not** loaded — do **not** add a
+`FontLoader` for it. Loading the bundled file while the system font is installed registers
+a *second* face under the same family name, and Qt's scene graph then renders wrong glyphs
+(Normal-weight digits/punctuation come out as currency symbols like `€ £ #`) from a
+glyph-atlas collision between the two files. `scripts/dashboard-doctor.sh` reports a
+failure if a `FontLoader` re-introduces the duplicate.
+**Rubik** serves the clock and workspace numerals (plugin `appearance.font.clock` /
+`.workspaces` defaults, seeded as `clock` in `sentaku/shell.json`, plus Senta's
+`Theme.js` `clockFont`). **JetBrainsMono Nerd Font** is used for monospace/terminal-ish
+text (`mono` in `sentaku/shell.json`), **Material Symbols Rounded** for dashboard icons,
+and Symbols Nerd Font keeps serving Senta's bar icons. Note the fontconfig family name
+is `Google Sans Flex` (with spaces) — the plugin config must use exactly that spelling
+or Qt silently falls back to the default font.
 
 ## Install
 

@@ -63,7 +63,7 @@ ShellRoot {
     property int maxWorkspaces: 6
     property bool showActiveWorkspace: true   // lighter highlight for workspaces with open windows
     property bool showActiveWindow: true      // hover a workspace to see its open window(s)
-    property string activeWorkspaceIcon: "\u{eb7f}"   // nf-cod-window (U+EB7F); swap to any glyph you prefer
+    property string activeWorkspaceIcon: "\u{eb23}"   // nf-cod-multiple_windows (U+EB23); previous: nf-cod-window (U+EB7F)
     // "Needs attention" marker: when a window opens on a workspace you are not
     // on (e.g. a link in the terminal opens Firefox on another workspace),
     // that workspace is painted purple until you switch to it or close the
@@ -662,7 +662,7 @@ ShellRoot {
                                             text: String(modelData.id)
                                             color: focused ? Theme.accent
                                                    : (pending ? root.workspaceActivityColor : Theme.muted)
-                                            font.family: Theme.uiFont
+                                            font.family: Theme.clockFont
                                             font.pixelSize: 11
                                             font.weight: Font.DemiBold
                                             anchors.verticalCenter: parent.verticalCenter
@@ -693,29 +693,50 @@ ShellRoot {
                             }
                         }
                     }
-                    // CENTER — focused window title, centred in the bar.
-                    Text {
+                    // CENTER — focused window title, centred in the bar, in a pill.
+                    Item {
                         visible: root.showWindowTitle
                         Layout.fillWidth: true
                         Layout.minimumWidth: 30
-                        text: (function () {
-                            const ws = Hyprland.focusedWorkspace
-                            const tls = (ws && ws.toplevels && ws.toplevels.values) ? ws.toplevels.values : []
-                            let title
-                            for (let i = 0; i < tls.length; ++i) {
-                                if (tls[i].activated) { title = tls[i].title || "Desktop"; break }
+                        height: 26
+
+                        // Shrink-wrapped capsule: as wide as the title (capped at the
+                        // slot width), centred in the slot so it stays centred in
+                        // the bar regardless of the left/right groups' widths.
+                        Rectangle {
+                            id: titlePill
+                            width: Math.min(titleText.implicitWidth + 20, parent.width)
+                            height: parent.height
+                            x: (parent.width - width) / 2
+                            radius: height / 2
+                            color: Theme.surface
+                            border.width: 1
+                            border.color: Theme.border
+
+                            Text {
+                                id: titleText
+                                anchors.fill: parent
+                                text: (function () {
+                                    const ws = Hyprland.focusedWorkspace
+                                    const tls = (ws && ws.toplevels && ws.toplevels.values) ? ws.toplevels.values : []
+                                    let title
+                                    for (let i = 0; i < tls.length; ++i) {
+                                        if (tls[i].activated) { title = tls[i].title || "Desktop"; break }
+                                    }
+                                    title = title || "Desktop"
+                                    // Keep the bar tidy: show the start of long titles, the ellipsis
+                                    // hints the title continues. Tune the 44 to taste.
+                                    return title.length > 44 ? title.slice(0, 44) + "…" : title
+                                })()
+                                color: Theme.text
+                                font.family: Theme.uiFont
+                                font.pixelSize: 11
+                                font.weight: Font.Medium
+                                horizontalAlignment: Text.AlignHCenter
+                                elide: Text.ElideRight
+                                verticalAlignment: Text.AlignVCenter
                             }
-                            title = title || "Desktop"
-                            // Keep the bar tidy: show the start of long titles, the ellipsis
-                            // hints the title continues. Tune the 44 to taste.
-                            return title.length > 44 ? title.slice(0, 44) + "…" : title
-                        })()
-                        color: Theme.muted
-                        font.family: Theme.uiFont
-                        font.pixelSize: 11
-                        horizontalAlignment: Text.AlignHCenter
-                        elide: Text.ElideRight
-                        verticalAlignment: Text.AlignVCenter
+                        }
                     }
 
                     // RIGHT — follows your Waybar module order.
@@ -893,11 +914,8 @@ ShellRoot {
                                         acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
                                         cursorShape: Qt.PointingHandCursor
                                         onClicked: mouse => {
-                                            if (mouse.button === Qt.RightButton) {
+                                            if (mouse.button === Qt.RightButton)
                                                 root.activeUtilities()?.openSettingsPage("network")
-                                                return
-                                            }
-                                            Quickshell.execDetached(["kitty", "-e", "nmtui"])
                                         }
                                     }
                                 }
@@ -969,7 +987,7 @@ ShellRoot {
                                         Text {
                                             text: Qt.formatDateTime(root.now, "HH:mm")
                                             color: Theme.text
-                                            font.family: Theme.uiFont
+                                            font.family: Theme.clockFont
                                             font.pixelSize: 11
                                             font.weight: Font.Medium
                                             anchors.verticalCenter: parent.verticalCenter
@@ -1133,18 +1151,19 @@ ShellRoot {
                                     anchors.verticalCenter: parent.verticalCenter
                                     text: Qt.formatDate(new Date(calendarPopup.year, calendarPopup.month, 1), "MMMM yyyy")
                                     color: Theme.text
+                                    font.family: Theme.uiFont
                                     font.pixelSize: 15
                                     font.weight: Font.DemiBold
                                     width: parent.width - 74
                                 }
                                 Rectangle {
                                     width: 29; height: 27; radius: 7; color: Theme.surface
-                                    Text { anchors.centerIn: parent; text: "‹"; color: Theme.text; font.pixelSize: 20 }
+                                    Text { anchors.centerIn: parent; text: "‹"; color: Theme.text; font.family: Theme.uiFont; font.pixelSize: 20 }
                                     MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: calendarPopup.shiftMonth(-1) }
                                 }
                                 Rectangle {
                                     width: 29; height: 27; radius: 7; color: Theme.surface
-                                    Text { anchors.centerIn: parent; text: "›"; color: Theme.text; font.pixelSize: 20 }
+                                    Text { anchors.centerIn: parent; text: "›"; color: Theme.text; font.family: Theme.uiFont; font.pixelSize: 20 }
                                     MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: calendarPopup.shiftMonth(1) }
                                 }
                             }
@@ -1160,6 +1179,7 @@ ShellRoot {
                                         horizontalAlignment: Text.AlignHCenter
                                         text: modelData
                                         color: Theme.muted
+                                        font.family: Theme.uiFont
                                         font.pixelSize: 10
                                         font.weight: Font.DemiBold
                                     }
@@ -1187,6 +1207,7 @@ ShellRoot {
                                             anchors.centerIn: parent
                                             text: modelData.getDate()
                                             color: parent.sameMonth ? Theme.text : "#626d82"
+                                            font.family: Theme.uiFont
                                             font.pixelSize: 11
                                             font.weight: parent.isToday ? Font.Bold : Font.Normal
                                         }
@@ -1205,6 +1226,7 @@ ShellRoot {
                                 Text {
                                     text: Qt.formatDate(root.now, "dddd, dd MMMM yyyy")
                                     color: Theme.muted
+                                    font.family: Theme.uiFont
                                     font.pixelSize: 10
                                     anchors.verticalCenter: parent.verticalCenter
                                 }

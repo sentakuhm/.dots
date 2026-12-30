@@ -32,7 +32,14 @@ Rectangle {
 
     Row {
         id: content
-        anchors.centerIn: parent
+        // Explicit centring instead of `anchors.centerIn: parent`: the anchor
+        // resolves once against the width the pill had *before* RowLayout
+        // rounded it to whole logical pixels (and before `compact` shrank the
+        // implicit width), and never re-resolves — leaving the content ~1 px
+        // off centre (most visible on the compact power pill). A plain binding
+        // re-evaluates on every width change, so it stays exactly centred.
+        x: (parent.width - width) / 2
+        y: (parent.height - height) / 2
         spacing: 7
 
         Text {

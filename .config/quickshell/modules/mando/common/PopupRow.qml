@@ -5,6 +5,7 @@ import Sentaku
 import Sentaku.Config
 import qs.components
 import qs.services
+import qs.utils
 import qs.modules.mando.common
 
 ConnectedRect {
@@ -87,8 +88,9 @@ ConnectedRect {
                     if (root.keepPopupAsChild)
                         return triggerArea;
 
-                    const win = QsWindow.window;
-                    return win?.interactionWrapper ?? win?.contentItem;
+                    // Shared QsWindow access (see utils/QsWindowAccess.qml):
+                    // prefer the window's interactionWrapper, else its content item.
+                    return QsWindowAccess.hostItemFor(root);
                 }
                 anchors.fill: parent
                 enabled: popup.open

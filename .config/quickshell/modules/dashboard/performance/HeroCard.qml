@@ -17,12 +17,15 @@ StyledRect {
     required property color accent
     required property real usage
     required property real temperature
+    // VRAM in KiB (GPU only). 0 hides the text under the Usage shape.
+    property real vramUsed: 0
+    property real vramTotal: 0
 
     color: Colours.tPalette.m3surfaceContainer
     radius: Tokens.rounding.extraLarge
 
     implicitWidth: Tokens.sizes.dashboard.perfHeroCardWidth
-    implicitHeight: Math.max(tempProg.implicitHeight + detailsRow.implicitHeight + Tokens.spacing.large, usageShape.implicitHeight + usageLabel.implicitHeight) + Tokens.padding.large * 2
+    implicitHeight: Math.max(tempProg.implicitHeight + detailsRow.implicitHeight + Tokens.spacing.large, usageColumn.implicitHeight + usageLabel.implicitHeight) + Tokens.padding.large * 2
 
     CircularProgress {
         id: tempProg
@@ -54,7 +57,7 @@ StyledRect {
 
     ColumnLayout {
         anchors.left: tempProg.right
-        anchors.right: usageShape.left
+        anchors.right: usageColumn.left
         anchors.verticalCenter: tempProg.verticalCenter
         anchors.margins: Tokens.spacing.large
         spacing: Tokens.spacing.extraSmall
@@ -108,44 +111,62 @@ StyledRect {
         }
     }
 
-    MaterialShape {
-        id: usageShape
+    ColumnLayout {
+        id: usageColumn
 
         anchors.right: parent.right
         anchors.bottom: parent.bottom
         anchors.margins: Tokens.padding.medium
+        spacing: Tokens.spacing.extraSmall
 
-        implicitSize: Tokens.sizes.dashboard.perfUsageShapeSize
-        color: Colours.palette.m3secondaryContainer
-        shape: {
-            if (root.usage >= 0.8)
-                return MaterialShape.SoftBurst;
-            if (root.usage >= 0.4)
-                return MaterialShape.Sunny;
-            return MaterialShape.Cookie4Sided;
+        MaterialShape {
+            id: usageShape
+
+            Layout.alignment: Qt.AlignHCenter
+
+            implicitSize: Tokens.sizes.dashboard.perfUsageShapeSize
+            color: Colours.palette.m3secondaryContainer
+            shape: {
+                if (root.usage >= 0.8)
+                    return MaterialShape.SoftBurst;
+                if (root.usage >= 0.4)
+                    return MaterialShape.Sunny;
+                return MaterialShape.Cookie4Sided;
+            }
+
+            Behavior on color {
+                CAnim {}
+            }
+
+            StyledText {
+                id: usageLabel
+
+                anchors.bottom: parent.top
+                anchors.horizontalCenter: parent.horizontalCenter
+
+                // TRANSLATORS: labels the CPU or GPU utilisation percentage shown below it
+                text: Tr.trCtx("Usage", "resource usage")
+                color: Colours.palette.m3onSurfaceVariant
+                font: Tokens.font.body.small
+            }
+
+            StyledText {
+                anchors.centerIn: parent
+                text: isNaN(root.usage) ? "..." : Strings.percentOne(root.usage)
+                color: root.accent
+                font: Tokens.font.headline.builders.small.width(50).build()
+            }
         }
 
-        Behavior on color {
-            CAnim {}
-        }
-
+        // VRAM used / total under the Usage shape (GPU only)
         StyledText {
-            id: usageLabel
+            id: vramText
 
-            anchors.bottom: parent.top
-            anchors.horizontalCenter: parent.horizontalCenter
-
-            // TRANSLATORS: labels the CPU or GPU utilisation percentage shown below it
-            text: Tr.trCtx("Usage", "resource usage")
+            visible: root.vramTotal > 0
+            Layout.alignment: Qt.AlignHCenter
+            text: Units.formatKibUsage(root.vramUsed, root.vramTotal)
             color: Colours.palette.m3onSurfaceVariant
-            font: Tokens.font.body.small
-        }
-
-        StyledText {
-            anchors.centerIn: parent
-            text: isNaN(root.usage) ? "..." : Strings.percentOne(root.usage)
-            color: root.accent
-            font: Tokens.font.headline.builders.small.width(50).build()
+            font: Tokens.font.body.builders.small.size(10).build()
         }
     }
 }

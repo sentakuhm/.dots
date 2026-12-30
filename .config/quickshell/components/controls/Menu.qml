@@ -8,6 +8,7 @@ import Sentaku.Config
 import qs.components
 import qs.components.effects
 import qs.services
+import qs.utils
 
 MouseArea {
     id: root
@@ -36,13 +37,11 @@ MouseArea {
     // SENTA PATCH (see docs/SENTAKU-DASHBOARD.md).
     // The original cast the window to a drawers `ContentWindow` to reach its
     // `interactionWrapper`, which would drag the whole drawers module (bar, daemons, ...)
-    // into this config. Same behaviour, duck-typed: any window that exposes an
-    // `interactionWrapper` item (Senta's DashboardHost does) gets the menu parented inside
-    // it so hover keeps working; otherwise it falls back to the window's content item.
-    parent: {
-        const win = QsWindow.window;
-        return win?.interactionWrapper ?? win?.contentItem;
-    }
+    // into this config. Same behaviour, duck-typed via QsWindowAccess.hostItemFor():
+    // any window that exposes an `interactionWrapper` item (Senta's DashboardHost
+    // does) gets the menu parented inside it so hover keeps working; otherwise it
+    // falls back to the window's content item.
+    parent: QsWindowAccess.hostItemFor(root)
     anchors.fill: parent
 
     enabled: expanded

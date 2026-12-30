@@ -21,6 +21,9 @@ class Gpu : public TickingService {
     Q_PROPERTY(bool detecting READ detecting NOTIFY detectingChanged)
     Q_PROPERTY(qreal percentage READ percentage NOTIFY percentageChanged)
     Q_PROPERTY(qreal temperature READ temperature NOTIFY temperatureChanged)
+    // VRAM in KiB (0 until a source reports it)
+    Q_PROPERTY(qreal vramUsed READ vramUsed NOTIFY vramChanged)
+    Q_PROPERTY(qreal vramTotal READ vramTotal NOTIFY vramChanged)
 
 public:
     explicit Gpu(QObject* parent = nullptr);
@@ -30,6 +33,8 @@ public:
     [[nodiscard]] bool detecting() const;
     [[nodiscard]] qreal percentage() const;
     [[nodiscard]] qreal temperature() const;
+    [[nodiscard]] qreal vramUsed() const;
+    [[nodiscard]] qreal vramTotal() const;
 
 signals:
     void typeChanged();
@@ -37,6 +42,7 @@ signals:
     void detectingChanged();
     void percentageChanged();
     void temperatureChanged();
+    void vramChanged();
 
 protected:
     void tick() override;
@@ -53,9 +59,11 @@ private:
     void finishNameSource(int index, int generation, QString name);
 
     void readGenericUsage();
+    void readGenericVram();
     void startNvidiaUsage();
     void readGpuTemperature();
     void resetUsage();
+    void setVram(quint64 usedKib, quint64 totalKib);
 
     // Runs a one-shot process, delivering its stdout to callback exactly once (empty
     // output if it fails, crashes or never starts), then tears the process down.
@@ -74,10 +82,18 @@ private:
     bool m_detecting = false;
     qreal m_percentage = 0.0;
     qreal m_temperature = 0.0;
+    qreal m_vramUsed = 0.0;
+    qreal m_vramTotal = 0.0;
+    quint64 m_lastVramUsed = 0;
+    quint64 m_lastVramTotal = 0;
 
     // /sys/class/drm card busy files, enumerated once at construction (the card
     // set is static at runtime) and reused by resolution and the tick path.
     QStringList m_busyFiles;
+    // Paired mem_info_vram_used / mem_info_vram_total files (bytes), enumerated
+    // the same way; only cards exposing both are kept.
+    QStringList m_vramUsedFiles;
+    QStringList m_vramTotalFiles;
 
     // Bumped per resolution so callbacks from a superseded probe are dropped
     int m_generation = 0;

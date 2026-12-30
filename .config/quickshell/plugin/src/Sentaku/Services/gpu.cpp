@@ -33,6 +33,33 @@ QStringList gpuBusyFiles() {
     return files;
 }
 
+// Paired AMD/Generic sysfs VRAM files (bytes). Only cards exposing both
+// mem_info_vram_used and mem_info_vram_total are kept.
+struct VramFiles {
+    QStringList used;
+    QStringList total;
+};
+
+VramFiles gpuVramFiles() {
+    static const QRegularExpression k_cardRe(u"^card\\d+$"_s);
+
+    VramFiles files;
+    QDirIterator it(u"/sys/class/drm"_s, QDir::Dirs | QDir::NoDotAndDotDot);
+    while (it.hasNext()) {
+        const QString path = it.next();
+        if (!k_cardRe.match(it.fileName()).hasMatch()) {
+            continue;
+        }
+        const QString used = path + u"/device/mem_info_vram_used"_s;
+        const QString total = path + u"/device/mem_info_vram_total"_s;
+        if (QFile::exists(used) && QFile::exists(total)) {
+            files.used << used;
+            files.total << total;
+        }
+    }
+    return files;
+}
+
 QString cleanName(QString s) {
     static const QRegularExpression k_noise(u"\\(R\\)|\\(TM\\)|Graphics"_s, QRegularExpression::CaseInsensitiveOption);
     static const QRegularExpression k_spaces(u"\\s+"_s);
@@ -142,6 +169,9 @@ constexpr int k_firstGenericSource = 1;
 Gpu::Gpu(QObject* parent)
     : TickingService(parent) {
     m_busyFiles = gpuBusyFiles();
+    const VramFiles vramFiles = gpuVramFiles();
+    m_vramUsedFiles = vramFiles.used;
+    m_vramTotalFiles = vramFiles.total;
 
     const auto* svc = sentaku::shell::config::ConfigSingleton::instance()->services();
     m_userType = svc->gpuType();
@@ -177,6 +207,14 @@ qreal Gpu::temperature() const {
     return m_temperature;
 }
 
+qreal Gpu::vramUsed() const {
+    return m_vramUsed;
+}
+
+qreal Gpu::vramTotal() const {
+    return m_vramTotal;
+}
+
 void Gpu::setType(GpuType value) {
     if (value == m_type) {
         return;
@@ -207,6 +245,7 @@ void Gpu::setDetecting(bool value) {
 void Gpu::tick() {
     if (m_type == GpuType::Generic) {
         readGenericUsage();
+        readGenericVram();
         readGpuTemperature();
     } else if (m_type == GpuType::Nvidia) {
         startNvidiaUsage();
@@ -329,6 +368,39 @@ void Gpu::readGenericUsage() {
     }
 }
 
+void Gpu::readGenericVram() {
+    // First card with a valid pair wins (single-GPU machines; card0/card1
+    // duplicates would double-count if summed).
+    for (qsizetype i = 0; i < m_vramUsedFiles.size() && i < m_vramTotalFiles.size(); ++i) {
+        QFile usedFile(m_vramUsedFiles.at(i));
+        QFile totalFile(m_vramTotalFiles.at(i));
+        if (!usedFile.open(QIODevice::ReadOnly | QIODevice::Text) || !totalFile.open(QIODevice::ReadOnly | QIODevice::Text)) {
+            continue;
+        }
+        bool okUsed = false;
+        bool okTotal = false;
+        const quint64 usedBytes = usedFile.readAll().trimmed().toULongLong(&okUsed);
+        const quint64 totalBytes = totalFile.readAll().trimmed().toULongLong(&okTotal);
+        usedFile.close();
+        totalFile.close();
+        if (okUsed && okTotal && totalBytes > 0) {
+            setVram(usedBytes / 1024, totalBytes / 1024);
+            return;
+        }
+    }
+}
+
+void Gpu::setVram(quint64 usedKib, quint64 totalKib) {
+    if (usedKib == m_lastVramUsed && totalKib == m_lastVramTotal) {
+        return;
+    }
+    m_lastVramUsed = usedKib;
+    m_lastVramTotal = totalKib;
+    m_vramUsed = static_cast<qreal>(usedKib);
+    m_vramTotal = static_cast<qreal>(totalKib);
+    emit vramChanged();
+}
+
 void Gpu::startNvidiaUsage() {
     if (m_nvidiaQuerying) {
         return;
@@ -336,7 +408,7 @@ void Gpu::startNvidiaUsage() {
     m_nvidiaQuerying = true;
     const int generation = m_generation;
     runProcess(u"nvidia-smi"_s,
-        { u"--query-gpu=utilization.gpu,temperature.gpu"_s, u"--format=csv,noheader,nounits"_s },
+        { u"--query-gpu=utilization.gpu,temperature.gpu,memory.used,memory.total"_s, u"--format=csv,noheader,nounits"_s },
         [this, generation](const QByteArray& out) {
             m_nvidiaQuerying = false;
 
@@ -361,6 +433,16 @@ void Gpu::startNvidiaUsage() {
                 m_temperature = temp;
                 emit temperatureChanged();
             }
+            // memory.used / memory.total are MiB; convert to KiB
+            if (parts.size() >= 4) {
+                bool ok3 = false;
+                bool ok4 = false;
+                const qreal usedMiB = parts.at(2).trimmed().toDouble(&ok3);
+                const qreal totalMiB = parts.at(3).trimmed().toDouble(&ok4);
+                if (ok3 && ok4 && totalMiB > 0.0) {
+                    setVram(static_cast<quint64>(usedMiB * 1024.0), static_cast<quint64>(totalMiB * 1024.0));
+                }
+            }
         });
 }
 
@@ -382,6 +464,7 @@ void Gpu::resetUsage() {
         m_temperature = 0.0;
         emit temperatureChanged();
     }
+    setVram(0, 0);
 }
 
 } // namespace sentaku::shell::services

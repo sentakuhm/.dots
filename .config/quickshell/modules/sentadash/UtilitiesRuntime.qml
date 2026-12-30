@@ -7,6 +7,8 @@ import qs.daemons
 // components/UtilitiesSlot.qml, never per screen:
 //   - Keep awake  -> daemons/IdleInhibit.qml (Wayland idle inhibitor + `qs ipc` target idleInhibitor)
 //   - Game mode   -> daemons/GameMode.qml   (applies/restores Hyprland options + target gameMode)
+//   - Animations  -> daemons/HyprAnimations.qml (re-applies the saved Hypr Settings choice at start / on config reload)
+//   - Monitor     -> daemons/HyprMonitor.qml    (re-applies the saved refresh rate/scale at start / on config reload)
 //   - Do not disturb: the quick toggle follows, and drives, your NotifStore's `dnd`.
 Scope {
     id: root
@@ -16,10 +18,12 @@ Scope {
 
     IdleInhibit {}
     GameMode {}
+    HyprAnimations {}
+    HyprMonitor {}
 
-    FontLoader {
-        source: Quickshell.shellPath("assets/google-sans-flex/GoogleSansFlex-VariableFont_GRAD,ROND,opsz,slnt,wdth,wght.ttf")
-    }
+    // NOTE: No FontLoader here on purpose — see DashboardHost.qml. Loading the
+    // bundled Google Sans Flex alongside the system-installed one creates a
+    // duplicate family name that corrupts scene-graph glyph rendering.
 
     // Senta's own state is the source of truth at startup: PersistentState survives
     // restarts, and a forgotten "do not disturb" after a reboot would silently hide notifications.
