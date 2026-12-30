@@ -1,0 +1,5 @@
+# Only track yazi.toml and theme.toml; ignore everything else in this folder
+*
+!yazi.toml
+!theme.toml
+!.gitignore

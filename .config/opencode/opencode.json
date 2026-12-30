@@ -1,65 +1,62 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "shell": "/bin/fish",
-  "model": "llamacpp/qwen4-35b-a3b-gsq-rco-q4_k_s",
+  //"model": "pyroclast/muse-glimmer-1.5-30b-gsq-rco-iq3_xxs",
   "providers": {
-    "llamacpp": {
-      "name": "llama.cpp (local)",
-      "package": "@opencode/ai/providers/openai-compatible",
-      "settings": {
-        "baseURL": "http://127.0.0.1:9931/v1",
-        "apiKey": "llamacpp-local"
-      },
+    "pyroclast": {
+      "name": "Pyroclast (local)",
+      "package": "aisdk:@ai-sdk/openai-compatible",
+      "settings": {"baseURL": "http://127.0.0.1:9931/v1", "timeout": false},
       "models": {
-        "muse-glimmer-1.5-30b-gsq-rco-iq3_xxs": {
-          "name": "glimmer15 (local)",
-          "capabilities": {
-            "tools": true,
-            "reasoning": { "supported": true },
-            "input": ["text", "image", "video"],
-            "output": ["text"]
-          },
-          "limit": {
-            "context": 131072,
-            "output": 32768
-          }
+        "NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-IQ3_XXS": {
+          "modelID": "NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-IQ3_XXS",
+          "name": "NemoChonk Nano 95B GSQ-RCO, IQ3_XXS",
+          "settings": {"reasoningEffort": "low"},
+          "compatibility": {"reasoningField": "reasoning_content"},
+          "capabilities": {"tools": true, "input": ["text", "image"], "output": ["text"]},
+          "limit": {"context": 65536, "input": 49152, "output": 16384}
         },
-        "qwen4-35b-a3b-ud-q4_k_xl": {
-          "name": "Qwen4 35B A3B UD Q4_K_XL (local)",
-          "capabilities": {
-            "tools": true,
-            "reasoning": { "supported": true },
-            "input": ["text", "image", "video"],
-            "output": ["text"]
-          },
-          "limit": {
-            "context": 131072,
-            "output": 32768
-          }
+        "Qwen4-35B-A3B-UD-Q4_K_XL": {
+          "modelID": "Qwen4-35B-A3B-UD-Q4_K_XL",
+          "name": "Qwen4 35B-A3B, UD-Q4_K_XL",
+          "compatibility": {"reasoningField": "reasoning_content"},
+          "capabilities": {"tools": true, "input": ["text", "image"], "output": ["text"]},
+          "limit": {"context": 131072, "input": 98304, "output": 32768}
         },
-        "qwen4-35b-a3b-gsq-rco-q4_k_s": {
-          "name": "Qwen4 35B A3B GSQ-RCO Q4_K_S (local)",
-          "capabilities": {
-            "tools": true,
-            "reasoning": { "supported": true },
-            "input": ["text", "image", "video"],
-            "output": ["text"]
-          },
-          "limit": {
-            "context": 131072,
-            "output": 32768
-          }
+        "Qwen4-35B-A3B-GSQ-RCO-Q4_K_S": {
+          "modelID": "Qwen4-35B-A3B-GSQ-RCO-Q4_K_S",
+          "name": "Qwen4 35B-A3B GSQ-RCO, Q4_K_S",
+          "compatibility": {"reasoningField": "reasoning_content"},
+          "capabilities": {"tools": true, "input": ["text", "image"], "output": ["text"]},
+          "limit": {"context": 131072, "input": 49152, "output": 16384}
+        },
+        "Qwen4-35B-A3B-QUASAR-Q4_K_XL": {
+          "modelID": "Qwen4-35B-A3B-QUASAR-Q4_K_XL",
+          "name": "Qwen4 35B-A3B QUASAR, Q4_K_XL",
+          "compatibility": {"reasoningField": "reasoning_content"},
+          "capabilities": {"tools": true, "input": ["text", "image"], "output": ["text"]},
+          "limit": {"context": 131072, "input": 49152, "output": 16384}
+        },
+        "Muse-Glimmer-1.5-30B-GSQ-RCO-IQ3_XXS": {
+          "modelID": "Muse-Glimmer-1.5-30B-GSQ-RCO-IQ3_XXS",
+          "name": "Muse Glimmer 1.5 30B GSQ-RCO, IQ3_XXS",
+          "compatibility": {"reasoningField": "reasoning_content"},
+          "capabilities": {"tools": true, "input": ["text", "image"], "output": ["text"]},
+          "limit": {"context": 131072, "input": 90624, "output": 30208}
         }
       }
     }
   },
-  "compaction": {
-    "auto": true,
-    "background": true,
-    "keep": { "tokens": 16000 },
-    "buffer": "20%"
-  },
+  //"compaction": {
+  //  "auto": true,
+  //  "background": true,
+   // "keep": { "tokens": 16000 },
+   // "buffer": "20%"
+  //},
   "plugins": [],
+  "skills": [
+    "/var/tmp/opencode/skills"
+  ],
   "mcp": {
     "servers": {
       "obscura": {
@@ -77,5 +74,5 @@
         ]
       }
     }
-  }
+  },
 }
