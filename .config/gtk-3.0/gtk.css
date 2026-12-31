@@ -1,0 +1,7 @@
+@import 'colors.css';
+/* Tokyo override (apply-tokyo-gtk.sh): Breeze's gtk.css hardcodes
+   these two colours instead of using @define-color *_breeze. */
+notebook > header button.flat:active, notebook > header button.flat:hover {
+  color: #f7768e; }
+.sidebar .sidebar-header > separator {
+  background-color: mix(#c0caf5,#1a1b26,0.1); }
