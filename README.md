@@ -34,7 +34,7 @@ git -C $HOME/.dots pull
 Save local changes:
 
 ```
-git add .
-git commit -m "message"
-git push
+dots add .
+dots commit -m "message"
+dots push
 ```
