@@ -78,8 +78,17 @@ Singleton {
         }
     }
 
+    // Swap the active scheme between the two Tokyo variants shipped in the
+    // repo. The FileView below watches scheme.json, so the palette reloads
+    // as soon as the copy lands. (The old `sentaku scheme set` CLI does not
+    // exist in this setup, so setMode() used to be a no-op.)
+    function applyTokyoMode(mode: string): void {
+        const src = Quickshell.shellPath(mode === "day" ? "sentaku/scheme-day.json" : "sentaku/scheme.json");
+        Quickshell.execDetached(["cp", src, `${Paths.state}/scheme.json`]);
+    }
+
     function setMode(mode: string): void {
-        Quickshell.execDetached(["sentaku", "scheme", "set", "--notify", "-m", mode]);
+        applyTokyoMode(mode === "light" ? "day" : "night");
     }
 
     function reloadHyprRules(): void {

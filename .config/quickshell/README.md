@@ -172,7 +172,7 @@ property string activeWorkspaceIcon: "\u{eb23}"  // nerd-font glyph on active wo
 
 Workspace strip: the bar always shows workspaces 1–`maxWorkspaces`, and appends any workspace beyond that which has open windows, in id order. The focused workspace keeps the strong accent highlight; the other workspaces with open windows get the lighter `Theme.accentActive` highlight and the icon. Set `showActiveWorkspace: false` to disable the active highlighting, `showActiveWindow: false` to disable the hover popup.
 
-The colour palette and fonts live in `Theme.js`. The icons use the **Symbols Nerd Font** font installed by `ttf-nerd-fonts-symbols`; you do not need to download individual icon files.
+The colour palette and fonts live in `services/Theme.qml` (Tokyo Night / Tokyo Day, switchable in Mando → Wallpaper & style). The icons use the **Symbols Nerd Font** font installed by `ttf-nerd-fonts-symbols`; you do not need to download individual icon files.
 
 ## Notifications: important
 

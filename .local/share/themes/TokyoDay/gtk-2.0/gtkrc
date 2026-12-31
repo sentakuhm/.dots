@@ -1,0 +1,33 @@
+# Theme:       TokyoDay (GTK+2.0)
+# Based on Breeze's gtk-2.0/widgets (all @variable-driven).
+# Colours from ~/.local/share/color-schemes/TokyoDay.colors
+# (Window/View/Selection/Tooltip sections), matching the Quickshell
+# Day palette. Installed by apply-tokyo-gtk.sh / Theme.setMode().
+
+gtk-color-scheme = "text_color:#34385a"
+gtk-color-scheme = "base_color:#dadbdf"
+gtk-color-scheme = "insensitive_base_color:#ced0d9"
+gtk-color-scheme = "fg_color:#34385a"
+gtk-color-scheme = "bg_color:#cfd1d8"
+gtk-color-scheme = "selected_fg_color:#1a3268"
+gtk-color-scheme = "selected_bg_color:#b5c2e0"
+gtk-color-scheme = "button_fg_color:#34385a"
+gtk-color-scheme = "tooltip_fg_color:#34385a"
+gtk-color-scheme = "tooltip_bg_color:#d5d8de"
+gtk-color-scheme = "insensitive_fg_color:#9fa2b6"
+gtk-color-scheme = "insensitive_text_color:#a7a9ba"
+gtk-color-scheme = "button_insensitive_fg_color:#a4a7ba"
+gtk-color-scheme = "button_active:#2f6bd6"
+gtk-color-scheme = "border_color:#afb1bd"
+
+include "widgets/default"
+include "widgets/buttons"
+include "widgets/menu"
+include "widgets/entry"
+include "widgets/notebook"
+include "widgets/range"
+include "widgets/scrollbar"
+include "widgets/toolbar"
+include "widgets/progressbar"
+include "widgets/misc"
+include "widgets/styles"

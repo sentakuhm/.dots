@@ -13,7 +13,7 @@ import "components"
 // Registers the dashboard host files with Quickshell (they are instantiated lazily by
 // components/DashboardSlot.qml, so a missing plugin only disables the dashboard).
 import "modules/sentadash"
-import "Theme.js" as Theme
+import qs.services
 
 ShellRoot {
     id: root
@@ -814,6 +814,18 @@ ShellRoot {
                             onActivated: mouse => {
                                 if (mouse.button === Qt.RightButton) notifs.dnd = !notifs.dnd
                                 else root.toggleNotifications()
+                            }
+                        }
+
+                        // Day/Night switch: one left click flips Theme.mode,
+                        // which repaints the shell and re-applies the KDE/GTK
+                        // schemes (and kitty follows via the portal).
+                        Pill {
+                            icon: Theme.isDay ? "󰖙" : "󰖔"
+                            iconColor: Theme.isDay ? Theme.yellow : Theme.accent
+                            onActivated: mouse => {
+                                if (mouse.button === Qt.LeftButton)
+                                    Theme.toggle()
                             }
                         }
 

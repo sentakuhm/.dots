@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Shapes
-import "../Theme.js" as Theme
+import qs.services
 
 // Background for every popup that hangs from the bar (calendar, power,
 // notification center, toasts). It uses a subtly lifted TokyoNight surface,

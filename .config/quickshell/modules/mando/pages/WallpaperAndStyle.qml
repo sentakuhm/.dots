@@ -131,6 +131,7 @@ PageBase {
         ToggleRow {
             Layout.topMargin: Tokens.spacing.extraSmall / 2 - parent.spacing
 
+            last: true
             text: Tr.tr("Transparency")
             // TRANSLATORS: %1/%2 = opacity values from 0 to 1 for the base surface and layered surfaces
             subtext: Tr.tr("Base %1, layers %2").arg(Colours.transparency.base).arg(Colours.transparency.layers)
@@ -138,13 +139,37 @@ PageBase {
             onToggled: GlobalConfig.appearance.transparency.enabled = checked
         }
 
-        ToggleRow {
-            Layout.topMargin: Tokens.spacing.extraSmall / 2 - parent.spacing
+        // Theme switch: the two Tokyo variants. Both buttons stay visible so
+        // switching back is never hidden in a dropdown. Theme.setMode()
+        // repaints the bar/popups/frame and swaps the dashboard scheme
+        // together, and persists the choice.
+        ButtonRow {
+            Layout.alignment: Qt.AlignHCenter
+            spacing: Tokens.spacing.small
 
-            last: true
-            text: Tr.tr("Dark theme")
-            checked: !Colours.light
-            onToggled: Colours.setMode(checked ? "dark" : "light")
+            IconTextButton {
+                icon: "dark_mode"
+                text: Tr.tr("Tokyo Night")
+                font: Tokens.font.body.large
+                isRound: true
+                shapeMorph: true
+                type: IconTextButton.Tonal
+                horizontalPadding: Tokens.padding.extraLarge
+                verticalPadding: Tokens.padding.medium
+                onClicked: Theme.setMode("night")
+            }
+
+            IconTextButton {
+                icon: "light_mode"
+                text: Tr.tr("Tokyo Day")
+                font: Tokens.font.body.large
+                isRound: true
+                shapeMorph: true
+                type: IconTextButton.Tonal
+                horizontalPadding: Tokens.padding.extraLarge
+                verticalPadding: Tokens.padding.medium
+                onClicked: Theme.setMode("day")
+            }
         }
 
     }

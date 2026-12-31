@@ -2,7 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Widgets
-import "../Theme.js" as Theme
+import qs.services
 
 // Notification center: notifications grouped by app with a
 // count, collapsible groups, a Do Not Disturb switch and Clear all.

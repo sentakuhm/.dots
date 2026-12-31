@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Controls
-import "../Theme.js" as Theme
+import qs.services
 
 Rectangle {
     id: root

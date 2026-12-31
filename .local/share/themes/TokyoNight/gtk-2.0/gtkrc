@@ -1,0 +1,33 @@
+# Theme:       TokyoNight (GTK+2.0)
+# Based on Breeze-Dark's gtk-2.0/widgets (all @variable-driven).
+# Colours from ~/.local/share/color-schemes/TokyoNight.colors
+# (Window/View/Selection/Tooltip sections), matching the Quickshell
+# Night palette. Installed by apply-tokyo-gtk.sh / Theme.setMode().
+
+gtk-color-scheme = "text_color:#c0caf5"
+gtk-color-scheme = "base_color:#16161e"
+gtk-color-scheme = "insensitive_base_color:#15151d"
+gtk-color-scheme = "fg_color:#c0caf5"
+gtk-color-scheme = "bg_color:#1a1b26"
+gtk-color-scheme = "selected_fg_color:#dce6ff"
+gtk-color-scheme = "selected_bg_color:#3d5961"
+gtk-color-scheme = "button_fg_color:#c0caf5"
+gtk-color-scheme = "tooltip_fg_color:#c0caf5"
+gtk-color-scheme = "tooltip_bg_color:#20263a"
+gtk-color-scheme = "insensitive_fg_color:#505469"
+gtk-color-scheme = "insensitive_text_color:#4e5164"
+gtk-color-scheme = "button_insensitive_fg_color:#565c76"
+gtk-color-scheme = "button_active:#7aa2f7"
+gtk-color-scheme = "border_color:#3b3e4f"
+
+include "widgets/default"
+include "widgets/buttons"
+include "widgets/menu"
+include "widgets/entry"
+include "widgets/notebook"
+include "widgets/range"
+include "widgets/scrollbar"
+include "widgets/toolbar"
+include "widgets/progressbar"
+include "widgets/misc"
+include "widgets/styles"

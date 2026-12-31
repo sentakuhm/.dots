@@ -3,7 +3,7 @@ import QtQuick.Controls
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Widgets
-import "../Theme.js" as Theme
+import qs.services
 
 // One notification, styled as a compact card:
 //   - round avatar: the sender's image with a small app-icon badge, or just
@@ -11,7 +11,8 @@ import "../Theme.js" as Theme
 //   - bold summary with a one-line body preview,
 //   - click the card (or the chevron) to expand: app name, full text, actions
 //     and (in the center) an inline reply field,
-//   - swipe sideways to dismiss, middle-click to close.
+//   - swipe sideways to dismiss, middle-click to close, or use the ✕ button
+//     on the summary row (hides the toast, or removes the card in the center).
 // Used for the floating toasts and inside the notification center.
 Rectangle {
     id: card
@@ -215,6 +216,37 @@ Rectangle {
                         onClicked: card.expanded = !card.expanded
                     }
                 }
+
+                // Dismiss button: hides the toast (like a swipe) or, in the
+                // center, removes the notification for good.
+                Rectangle {
+                    id: dismissBtn
+
+                    Layout.alignment: Qt.AlignVCenter
+                    Layout.preferredWidth: 22
+                    Layout.preferredHeight: 22
+                    radius: 11
+                    color: dismissMouse.containsMouse ? Theme.accentSoft : Theme.surface
+                    border.width: 1
+                    border.color: Theme.border
+
+                    Text {
+                        anchors.centerIn: parent
+                        text: "\uf00d"
+                        color: dismissMouse.containsMouse ? Theme.accent : Theme.muted
+                        font.family: Theme.iconFont
+                        font.pixelSize: 12
+                    }
+
+                    MouseArea {
+                        id: dismissMouse
+
+                        anchors.fill: parent
+                        hoverEnabled: true
+                        cursorShape: Qt.PointingHandCursor
+                        onClicked: card.dismiss()
+                    }
+                }
             }
 
             // Body: one-line preview, or the full text when expanded.
@@ -296,6 +328,11 @@ Rectangle {
         if (replyField.text.length === 0) return
         card.notif.reply(replyField.text)
         replyField.text = ""
+    }
+
+    function dismiss(): void {
+        if (card.inCenter) card.notif.close()
+        else card.notif.popup = false
     }
 
     component ActionButton: Rectangle {

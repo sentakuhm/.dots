@@ -12,6 +12,7 @@
     "shell_output": "show"
   },
   "theme": {
-    "name": "tokyonight"
+    "name": "tokyonight",
+    "mode": "dark"
   }
 }

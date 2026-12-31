@@ -1,56 +1,66 @@
 {
-  "appearance": {
-    "font": {
-      "clock": "Rubik",
-      "mono": {
-        "family": "JetBrainsMono Nerd Font"
-      }
+    "appearance": {
+        "font": {
+            "clock": "Rubik",
+            "mono": {
+                "family": "JetBrainsMono Nerd Font"
+            }
+        },
+        "transparency": {
+            "base": 0.85,
+            "enabled": true,
+            "layers": 0.4
+        }
     },
-    "transparency": {
-      "enabled": true,
-      "base": 0.85,
-      "layers": 0.4
+    "general": {
+        "apps": {
+            "explorer": [
+                "dolphin"
+            ],
+            "terminal": [
+                "kitty"
+            ]
+        }
+    },
+    "utilities": {
+        "cards": {
+            "keepAwake": true,
+            "quickToggles": true,
+            "recorder": false
+        },
+        "quickToggles": [
+            {
+                "enabled": true,
+                "id": "wifi"
+            },
+            {
+                "enabled": true,
+                "id": "bluetooth"
+            },
+            {
+                "enabled": true,
+                "id": "mic"
+            },
+            {
+                "enabled": true,
+                "id": "settings"
+            },
+            {
+                "enabled": true,
+                "id": "gameMode"
+            },
+            {
+                "enabled": false,
+                "id": "wallpaperPlaying"
+            },
+            {
+                "enabled": true,
+                "id": "dnd"
+            },
+            {
+                "enabled": false,
+                "id": "vpn"
+            }
+        ]
     }
-  },
-  "utilities": {
-    "cards": {
-      "keepAwake": true,
-      "recorder": false,
-      "quickToggles": true
-    },
-    "quickToggles": [
-      {
-        "id": "wifi",
-        "enabled": true
-      },
-      {
-        "id": "bluetooth",
-        "enabled": true
-      },
-      {
-        "id": "mic",
-        "enabled": true
-      },
-      {
-        "id": "settings",
-        "enabled": true
-      },
-      {
-        "id": "gameMode",
-        "enabled": true
-      },
-      {
-        "id": "wallpaperPlaying",
-        "enabled": false
-      },
-      {
-        "id": "dnd",
-        "enabled": true
-      },
-      {
-        "id": "vpn",
-        "enabled": false
-      }
-    ]
-  }
 }

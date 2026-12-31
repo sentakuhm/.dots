@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Shapes
-import "../Theme.js" as Theme
+import qs.services
 
 // Arch Linux mark, drawn from the official logo path (archlinux.org artwork),
 // normalised into a 100x100 coordinate box so the component scales with its

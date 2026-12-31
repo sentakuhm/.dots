@@ -134,6 +134,7 @@ class_rule("org.mozilla.Thunderbird", { workspace = "4 silent" })
 class_rule("[Ss]team", { workspace = "5 silent" })
 class_rule("code", { workspace = "7" })
 class_rule("org.qbittorrent.qBittorrent", { workspace = "8 silent", float = true, size = { 1373, 736 }, center = true })
+class_rule("io.github.ilya_zlobintsev.LACT", { workspace = "9 silent" })
 class_rule("misterdownloadmanager", { workspace = "8 silent", float = true, size = { 1000, 600 }, center = true })
 
 -- Rules are evaluated in order; later matching effects take precedence.

@@ -49,7 +49,7 @@ Everything it needs is in this folder, including the source of its C++ QML plugi
 | **Quickshell** | The dashboard code targets a recent Quickshell (the git version). Senta targets the 0.3.2 release; if the log shows unknown types or properties, switch to `quickshell-git`. | AUR `quickshell-git` |
 
 **Google Sans Flex** is the primary UI font for headlines, titles, body and labels — in
-both the plugin defaults and Senta's `Theme.js` `uiFont`. It must be installed
+both the plugin defaults and Senta's `services/Theme.qml` `uiFont`. It must be installed
 **system-wide** (fontconfig); that installed copy is the *single* source of the family.
 The TTF bundled in `assets/google-sans-flex/` is **not** loaded — do **not** add a
 `FontLoader` for it. Loading the bundled file while the system font is installed registers
@@ -59,7 +59,7 @@ glyph-atlas collision between the two files. `scripts/dashboard-doctor.sh` repor
 failure if a `FontLoader` re-introduces the duplicate.
 **Rubik** serves the clock and workspace numerals (plugin `appearance.font.clock` /
 `.workspaces` defaults, seeded as `clock` in `sentaku/shell.json`, plus Senta's
-`Theme.js` `clockFont`). **JetBrainsMono Nerd Font** is used for monospace/terminal-ish
+`services/Theme.qml` `clockFont`). **JetBrainsMono Nerd Font** is used for monospace/terminal-ish
 text (`mono` in `sentaku/shell.json`), **Material Symbols Rounded** for dashboard icons,
 and Symbols Nerd Font keeps serving Senta's bar icons. Note the fontconfig family name
 is `Google Sans Flex` (with spaces) — the plugin config must use exactly that spelling
@@ -170,8 +170,9 @@ Everything configurable lives in `~/.config/sentaku/shell.json`, for example:
   place is still geocoded online). Its requests identify themselves as `sentaku-shell`
   with no contact URL; add one in `services/Weather.qml` and
   `plugin/src/Sentaku/Services/lyrics.cpp` if a service you use requires it.
-- **Colours:** `~/.local/state/sentaku/scheme.json` is a Tokyo Night palette. Delete it to
-  get the built-in pink palette.
+- **Colours:** `~/.local/state/sentaku/scheme.json` is the active Tokyo palette (Night or
+  Day; switch in Mando → Wallpaper & style — the bar's `services/Theme.qml` and this file
+  change together). Delete it to get the built-in pink palette.
 - **Glass:** `shell.json` enables transparency (`base 0.85`, the same alpha as Senta's bar
   and frame, so the panel joins the frame seamlessly). Set
   `appearance.transparency.enabled` to `false` for an opaque panel.

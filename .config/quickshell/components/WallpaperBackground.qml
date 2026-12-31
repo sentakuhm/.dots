@@ -4,7 +4,6 @@ import Quickshell.Wayland
 import Sentaku.Config
 import qs.services
 
-import "../Theme.js" as Theme
 
 // Wallpaper: a full-screen image drawn by the shell itself, on the bottom
 // layer behind everything else (frame, bar, panels).

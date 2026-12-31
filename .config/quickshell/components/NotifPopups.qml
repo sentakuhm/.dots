@@ -1,7 +1,7 @@
 import QtQuick
 import Quickshell
 import Quickshell.Wayland
-import "../Theme.js" as Theme
+import qs.services
 
 // Floating notification toasts: one panel hangs from the bar
 // at the top-right (same colour as the bar, no gap, concave corner into the bar,
