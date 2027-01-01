@@ -70,11 +70,14 @@ Singleton {
         // plasma-apply-colorscheme rewrites kdeglobals + GTK settings.ini /
         // colors.css from the Tokyo scheme; the GTK script then switches
         // GTK 2 to ~/.local/share/themes/Tokyo{Day,Night} and patches the two
-        // hardcoded Breeze hexes in the GTK 3/4 user gtk.css. Run them
-        // in one sh so the script always sees plasma's fresh files.
+        // hardcoded Breeze hexes in the GTK 3/4 user gtk.css; the OpenCode
+        // script flips cli.json, and the Hyprland script repaints window
+        // borders/shadows live via hyprctl eval (modules/animations.lua
+        // re-reads theme.json on reload). Run them in one sh so the scripts
+        // always see plasma's fresh files.
         const scheme = newMode === "day" ? "TokyoDay" : "TokyoNight"
         Quickshell.execDetached(["sh", "-c",
-            `plasma-apply-colorscheme ${scheme} && "$HOME/.config/quickshell/scripts/apply-tokyo-gtk.sh" ${newMode} && "$HOME/.config/quickshell/scripts/apply-tokyo-opencode.sh" ${newMode}`])
+            `plasma-apply-colorscheme ${scheme} && "$HOME/.config/quickshell/scripts/apply-tokyo-gtk.sh" ${newMode} && "$HOME/.config/quickshell/scripts/apply-tokyo-opencode.sh" ${newMode} && "$HOME/.config/quickshell/scripts/apply-tokyo-hyprland.sh" ${newMode}`])
     }
 
     function setMode(newMode: string): void {

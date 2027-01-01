@@ -10,6 +10,35 @@ hl.config({
 	},
 })
 
+-- Window colours follow the Quickshell Day/Night switch (Theme.qml): the
+-- saved mode in ~/.local/state/sentaku/theme.json picks the Tokyo palette
+-- here, and scripts/apply-tokyo-hyprland.sh re-applies it live on toggle.
+local mode = "night"
+do
+	local f = io.open((os.getenv("HOME") or "") .. "/.local/state/sentaku/theme.json", "r")
+	if f then
+		local txt = f:read("*a")
+		f:close()
+		if txt and txt:find('"day"') then
+			mode = "day"
+		end
+	end
+end
+
+local palettes = {
+	night = {
+		active_border = { colors = { "rgba(7aa2f7ee)", "rgba(bb9af7ee)" }, angle = 45 },
+		inactive_border = "rgba(828bb8aa)",
+		shadow_color = 0xee1a1a1a,
+	},
+	day = {
+		active_border = { colors = { "rgba(2f6bd6ee)", "rgba(6a4fd6ee)" }, angle = 45 },
+		inactive_border = "rgba(5f6a8aaa)",
+		shadow_color = 0xaa34385a,
+	},
+}
+local palette = palettes[mode] or palettes.night
+
 -- Refer to https://wiki.hypr.land/configuring/core/config-options/
 hl.config({
 	general = {
@@ -19,8 +48,8 @@ hl.config({
 		border_size = 2,
 
 		col = {
-			active_border = { colors = { "rgba(33ccffee)", "rgba(00ff99ee)" }, angle = 45 },
-			inactive_border = "rgba(595959aa)",
+			active_border = palette.active_border,
+			inactive_border = palette.inactive_border,
 		},
 
 		-- Set to true to enable resizing windows by clicking and dragging on borders and gaps
@@ -44,7 +73,7 @@ hl.config({
 			enabled = true,
 			range = 4,
 			render_power = 3,
-			color = 0xee1a1a1a,
+			color = palette.shadow_color,
 		},
 
 		blur = {
