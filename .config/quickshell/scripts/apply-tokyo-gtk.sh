@@ -44,6 +44,30 @@ else
     mix="mix(#34385a,#cfd1d8,0.1)"
 fi
 
+# --- Re-assert the system colour preference directly ---
+# plasma-apply-colorscheme propagates the scheme to dconf
+# (org.gnome.desktop.interface/color-scheme) and to settings.ini's
+# gtk-application-prefer-dark-theme via D-Bus, and that propagation is
+# lost when kded6 is not yet running (first toggle after a reboot) --
+# worse, plasma then early-exits "already set" on every later toggle, so
+# dconf/portal stay stale forever and kitty never follows. Writing dconf
+# and settings.ini ourselves is idempotent and daemon-free, so do it
+# unconditionally: the GTK portal backend (hyprland;gtk) reads dconf and
+# emits SettingChanged, which is what kitty's auto-theme listens to.
+if [ "$mode" = night ]; then
+    gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark' 2>/dev/null
+    dark=true
+else
+    gsettings set org.gnome.desktop.interface color-scheme 'prefer-light' 2>/dev/null
+    dark=false
+fi
+for gtk in gtk-3.0 gtk-4.0; do
+    ini="$HOME/.config/$gtk/settings.ini"
+    if [ -f "$ini" ] && grep -q '^gtk-application-prefer-dark-theme=' "$ini"; then
+        sed -i "s|^gtk-application-prefer-dark-theme=.*|gtk-application-prefer-dark-theme=$dark|" "$ini"
+    fi
+done
+
 # --- LACT: keep it on generic Adwaita so it follows the system
 # color-scheme live. theme: automatic / breeze injects a static
 # Breeze dark/light CSS at startup and never re-reads the preference,
